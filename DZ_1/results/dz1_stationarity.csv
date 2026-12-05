@@ -1,8 +1,0 @@
-series,n,ADF_stat,ADF_p,ADF_lags,KPSS_stat,KPSS_p,KPSS_lags,conclusion,note
-D исходный,365,-5.748495370015418,6.042928638410728e-07,6,0.8203058980522042,0.01,5,Тесты расходятся,The test statistic is outside of the range of p-values available in the look-up table. The actual p-value is smaller than the p-value returned.
-D разность 1,364,-13.106891715527205,1.6653703242670534e-24,6,0.029440673426630953,0.1,5,Оба теста поддерживают стационарность,The test statistic is outside of the range of p-values available in the look-up table. The actual p-value is greater than the p-value returned.
-W исходный,51,-5.62060073013394,1.1474783300177879e-06,0,0.7158140302561348,0.012107815431260474,3,Тесты расходятся,
-W разность 1,50,-5.634676381142603,1.069799459402176e-06,5,0.04606456006105218,0.1,3,Оба теста поддерживают стационарность,The test statistic is outside of the range of p-values available in the look-up table. The actual p-value is greater than the p-value returned.
-M исходный,12,-0.5377603797488567,0.884434815104737,2,0.4712760740674364,0.048136019354181,2,Оба теста против стационарности,
-M разность 1,11,-3.4711757907951943,0.008758963599401495,1,0.14564524530193437,0.1,2,Оба теста поддерживают стационарность,The test statistic is outside of the range of p-values available in the look-up table. The actual p-value is greater than the p-value returned.
-D разность 7,358,-9.171808628857287,2.3772213516784106e-15,7,0.014600448004990321,0.1,5,Оба теста поддерживают стационарность,The test statistic is outside of the range of p-values available in the look-up table. The actual p-value is greater than the p-value returned.
