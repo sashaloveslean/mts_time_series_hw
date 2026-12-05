@@ -1,0 +1,13 @@
+model,method,max_coherence_error
+Naive,Base,0.0
+Naive,BottomUp,0.0
+Naive,TopDown,0.0
+SES,Base,34.448089328934316
+SES,BottomUp,1.1368683772161603e-13
+SES,TopDown,0.0
+Holt,Base,2.40531724850257
+Holt,BottomUp,1.1368683772161603e-13
+Holt,TopDown,2.2737367544323206e-13
+CatBoost,Base,183.37775563141543
+CatBoost,BottomUp,2.2737367544323206e-13
+CatBoost,TopDown,1.1368683772161603e-13
