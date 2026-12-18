@@ -6,11 +6,8 @@ from torch import nn
 from config import *
 
 def panel():
-    file = Path(__file__).with_name('daily.csv.gz')
-    if not file.exists():
-        from prepare import prepare
-        prepare()
-    df = pd.read_csv(file, parse_dates=['date'], dtype={'StockCode':str})
+    from prepare import prepare
+    df = prepare()
     y = df.pivot(index='date', columns='StockCode', values='Quantity')
     y = y.reindex(pd.date_range('2010-12-01','2011-12-08')).fillna(0)
     active = (y.loc[:TRAIN_END] > 0).sum()
@@ -19,7 +16,6 @@ def panel():
     return y[active.index], group
 
 def baseline(hist):
-    # Строки в каждом блоке идут с того же дня недели, что и прогноз.
     weeks = hist.iloc[-7*WEEKS:].to_numpy().reshape(WEEKS,7,-1)
     q = np.quantile(weeks, QUANTILES, axis=0)
     return np.tile(q.transpose(2,1,0), (1,H//7,1))
@@ -33,7 +29,6 @@ def fit(model, y, length, loss, epochs=EPOCHS, lr=LR):
     train = y.loc[:TRAIN_END]
     val = y.loc[TRAIN_END:VAL_END].iloc[1:]
     assert len(val)==H
-    # Для каждого старта беру весь набор товаров. Цели целиком лежат в train.
     X, Y = [], []
     for t in range(len(train)-H, length-1, -7):
         x, scale = inputs(train.iloc[:t],length)
@@ -87,6 +82,5 @@ def evaluate(y, group, predict):
     return result
 
 def examples(y,group):
-    # По одному товару из каждой группы. Для двух групп беру самый активный.
     active = (y.loc[:TRAIN_END]>0).sum()
     return [active[group==g].idxmax() for g in ['редкие','средние']] + ['85099B']
